@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 const industries = ["Startups", "Enterprises", "Agencies", "E-commerce"]
 
 export default function Industries() {
@@ -7,9 +9,13 @@ export default function Industries() {
 
       <div className="grid md:grid-cols-2 gap-6 mt-10">
         {industries.map(industry => (
-          <div key={industry} className="border p-6 rounded">
+          <Link
+            key={industry}
+            href={`/industries/${industry.toLowerCase()}`} // example route
+            className="border p-6 rounded font-semibold text-lg text-gray-800 hover:text-black hover:scale-105 transition-transform"
+          >
             {industry}
-          </div>
+          </Link>
         ))}
       </div>
     </section>

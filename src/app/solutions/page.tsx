@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 const solutions = [
   {
     problem: "Manual operations slowing growth",
@@ -20,10 +22,14 @@ export default function Solutions() {
 
       <div className="grid md:grid-cols-2 gap-8 mt-12">
         {solutions.map(item => (
-          <div key={item.problem} className="border p-6 rounded-lg">
-            <h3 className="font-semibold">{item.problem}</h3>
+          <Link
+            key={item.problem}
+            href={`/solutions/${item.problem.toLowerCase().replace(/\s+/g, "-")}`} // example route
+            className="border p-6 rounded-lg hover:shadow-lg transition-shadow hover:scale-105"
+          >
+            <h3 className="font-semibold text-gray-800 text-lg">{item.problem}</h3>
             <p className="text-gray-600 mt-2">{item.solution}</p>
-          </div>
+          </Link>
         ))}
       </div>
     </section>

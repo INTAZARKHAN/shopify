@@ -1,4 +1,5 @@
 import CTA from "@/components/CTA"
+import Link from "next/link"
 
 export default function Home() {
   return (
@@ -12,7 +13,27 @@ export default function Home() {
         actually move businesses forward.
       </p>
 
-      <CTA />
+      {/* Buttons Section */}
+      <div className="mt-8 flex flex-wrap gap-4">
+        <Link
+          href="/problems"
+          className="px-6 py-3 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700 transition-colors"
+        >
+          View Problem
+        </Link>
+
+        <Link
+          href="/contact"
+          className="px-6 py-3 bg-white border-2 border-blue-600 text-blue-600 font-semibold rounded-md hover:bg-blue-600 hover:text-white transition-colors"
+        >
+          Talk to an Expert
+        </Link>
+      </div>
+
+      {/* CTA component (without extra duplicate button) */}
+      <div className="mt-10">
+        <CTA />
+      </div>
     </section>
   )
 }

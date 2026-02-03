@@ -1,8 +1,10 @@
+import Link from "next/link"
+
 export default function Footer() {
   return (
     <footer className="border-t mt-24 bg-gray-50">
       <div className="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-8 text-sm">
-        
+
         {/* About */}
         <div>
           <h4 className="font-semibold mb-2">Intazar Solutions</h4>
@@ -16,10 +18,26 @@ export default function Footer() {
         <div>
           <h4 className="font-semibold mb-2">Company</h4>
           <ul className="space-y-1 text-gray-600">
-            <li>Solutions</li>
-            <li>Process</li>
-            <li>Industries</li>
-            <li>Case Studies</li>
+            <li>
+              <Link href="/solutions" className="hover:text-black">
+                Solutions
+              </Link>
+            </li>
+            <li>
+              <Link href="/process" className="hover:text-black">
+                Process
+              </Link>
+            </li>
+            <li>
+              <Link href="/industries" className="hover:text-black">
+                Industries
+              </Link>
+            </li>
+            <li>
+              <Link href="/case-studies" className="hover:text-black">
+                Case Studies
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -27,39 +45,11 @@ export default function Footer() {
         <div>
           <h4 className="font-semibold mb-2">Connect</h4>
           <div className="flex flex-col gap-1 text-gray-600">
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://tiktok.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              TikTok
-            </a>
-            <a
-              href="https://wa.me/923461731419"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              WhatsApp
-            </a>
-            <a
-              href="https://web.facebook.com/profile.php?id=61580219716014"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+            <a href="https://github.com" target="_blank">GitHub</a>
+            <a href="https://tiktok.com" target="_blank">TikTok</a>
+            <a href="https://wa.me/923461731419" target="_blank">WhatsApp</a>
+            <a href="https://web.facebook.com/profile.php?id=61580219716014" target="_blank">
               Facebook
             </a>
           </div>

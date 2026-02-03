@@ -1,6 +1,6 @@
 // app/case-studies/page.tsx
 
-import React from "react";
+import Link from "next/link"
 
 const caseStudies = [
   {
@@ -24,7 +24,7 @@ const caseStudies = [
     tech: ["Next.js", "Tailwind CSS", "AI Automation"],
     result: "Centralized project management",
   },
-];
+]
 
 export default function CaseStudiesPage() {
   return (
@@ -44,17 +44,18 @@ export default function CaseStudiesPage() {
       {/* Case Studies Grid */}
       <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         {caseStudies.map((study, index) => (
-          <div
+          <Link
             key={index}
-            className="rounded-2xl border p-6 hover:shadow-lg transition"
+            href={`/case-studies/${study.title
+              .toLowerCase()
+              .replace(/\s+/g, "-")}`} // example route
+            className="rounded-2xl border p-6 hover:shadow-lg hover:scale-105 transition-transform"
           >
             <h3 className="text-xl font-semibold text-gray-900">
               {study.title}
             </h3>
 
-            <p className="mt-3 text-gray-600">
-              {study.description}
-            </p>
+            <p className="mt-3 text-gray-600">{study.description}</p>
 
             {/* Tech Stack */}
             <div className="mt-4 flex flex-wrap gap-2">
@@ -72,9 +73,9 @@ export default function CaseStudiesPage() {
             <p className="mt-4 text-sm font-medium text-green-600">
               🚀 Result: {study.result}
             </p>
-          </div>
+          </Link>
         ))}
       </div>
     </main>
-  );
+  )
 }
